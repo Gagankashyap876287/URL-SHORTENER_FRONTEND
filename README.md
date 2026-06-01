@@ -16,26 +16,19 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 - npm 9 or newer (or pnpm/yarn if preferred)
 
 ## Getting Started
-
-1. Open a terminal in the project folder:
-
-   ```bash
-   cd c:/Users/HP/url-frontend/url-shortener-frontend
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Start the development server:
+2. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-4. Open the app in your browser:
+3. Open the app in your browser:
 
    ```text
    http://localhost:5173
