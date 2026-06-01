@@ -48,7 +48,7 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 - `src/services/` - API request helpers
 - `public/` - static assets
 
-## Add Screenshots
+## Screenshots
 
 <img width="1791" height="864" alt="image" src="https://github.com/user-attachments/assets/9174f774-4542-4802-8bc0-1b763ff73abb" />
 <img width="1853" height="854" alt="image" src="https://github.com/user-attachments/assets/68405de0-2ba3-46a5-99d8-72c3a4f3de05" />
