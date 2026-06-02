@@ -50,6 +50,8 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 
 ## Screenshots
 
-<img width="1791" height="864" alt="image" src="https://github.com/user-attachments/assets/9174f774-4542-4802-8bc0-1b763ff73abb" />
-<img width="1853" height="854" alt="image" src="https://github.com/user-attachments/assets/68405de0-2ba3-46a5-99d8-72c3a4f3de05" />
+<img width="1809" height="858" alt="image" src="https://github.com/user-attachments/assets/ba39c7b9-9526-4b4e-a691-1316e509c043" />
+
+<img width="1819" height="819" alt="image" src="https://github.com/user-attachments/assets/eb893309-9b4b-4355-8736-e25b387dffb8" />
+
 
