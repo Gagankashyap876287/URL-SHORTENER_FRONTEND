@@ -1,16 +1,76 @@
-# React + Vite
+# URL Shortener Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite frontend for a URL shortener application. Enter a long URL, generate a short link, and view analytics for your shortened links.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create short URLs from long links
+- Show a list of generated URLs
+- Display click analytics and link status
+- Edit or delete saved URLs
+- Responsive UI built with React
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 18 or newer
+- npm 9 or newer (or pnpm/yarn if preferred)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Open a terminal in the project folder:
+
+   ```bash
+   cd c:/Users/HP/url-frontend/url-shortener-frontend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the app in your browser:
+
+   ```text
+   http://localhost:5173
+   ```
+
+## Available Scripts
+
+- `npm run dev` - Start the development server with hot module replacement.
+- `npm run build` - Build the production-ready app into the `dist` folder.
+- `npm run preview` - Preview the production build locally.
+
+## Project Structure
+
+- `src/` - React source files
+- `src/components/` - UI components
+- `src/hooks/` - custom React hooks
+- `src/services/` - API request helpers
+- `public/` - static assets
+
+## Add Screenshots
+
+You can add screenshots below to show the app UI. Use Markdown image syntax and place screenshot files inside the `public/` folder or another assets location.
+
+Example:
+
+```markdown
+![Homepage screenshot](public/screenshots/homepage.png)
+![Analytics panel](public/screenshots/analytics.png)
+```
+
+## Notes
+
+- If your app depends on a backend API, make sure the backend is running and configured with the correct API URL.
+- Update any environment variables or API endpoints before building for production.
+
+## License
+
+This project is available under the terms of your choice.

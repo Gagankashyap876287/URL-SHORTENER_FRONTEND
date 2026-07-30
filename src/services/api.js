@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_BASE_URL
+
 const apiClient = axios.create({
-  baseURL: 'http://localhost:5000',
+  baseURL,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -9,9 +11,16 @@ const apiClient = axios.create({
 
 export const api = {
   // GET /urls
-  getAllUrls: async () => {
-    const response = await apiClient.get('/urls');
-    return response.data?.data ?? response.data ?? [];
+  getAllUrls: async (page = 1, limit = 5) => {
+    const response = await apiClient.get('/urls', {
+      params: { page, limit }
+    });
+    return response.data ?? { data: [], pagination: {} };
+  },
+
+  lookupUrlByShortCode: async (shortCode) => {
+    const response = await apiClient.get(`/urls/lookup/${encodeURIComponent(shortCode)}`);
+    return response.data?.data ?? response.data;
   },
   
   // POST /shorten
