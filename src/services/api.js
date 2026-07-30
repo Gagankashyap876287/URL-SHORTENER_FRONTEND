@@ -10,7 +10,6 @@ const apiClient = axios.create({
 });
 
 export const api = {
-  // GET /urls
   getAllUrls: async (page = 1, limit = 5) => {
     const response = await apiClient.get('/urls', {
       params: { page, limit }
@@ -23,7 +22,7 @@ export const api = {
     return response.data?.data ?? response.data;
   },
   
-  // POST /shorten
+
   createShortUrl: async (originalUrl, customAlias) => {
     try {
       const payload = {
@@ -45,7 +44,7 @@ export const api = {
     }
   },
 
-  // PUT /urls/:id
+ 
   updateUrl: async (id, originalUrl, alias) => {
     try {
       const response = await apiClient.put(`/urls/${id}`, {
@@ -65,13 +64,13 @@ export const api = {
     }
   },
 
-  // DELETE /urls/:id
+
   deleteUrl: async (id) => {
     await apiClient.delete(`/urls/${id}`);
     return true;
   },
 
-  // GET /analytics/:shortCode
+
   getAnalytics: async (shortCode) => {
     const response = await apiClient.get(`/analytics/${shortCode}`);
     return response.data;
