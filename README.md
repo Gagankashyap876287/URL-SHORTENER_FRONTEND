@@ -71,22 +71,7 @@ The workflow lives in `.github/workflows/ci.yml`.
 - `src/services/` - API request helpers
 - `public/` - static assets
 
-## Add Screenshots
+## Screenshots
 
-You can add screenshots below to show the app UI. Use Markdown image syntax and place screenshot files inside the `public/` folder or another assets location.
 
-Example:
 
-```markdown
-![Homepage screenshot](public/screenshots/homepage.png)
-![Analytics panel](public/screenshots/analytics.png)
-```
-
-## Notes
-
-- If your app depends on a backend API, make sure the backend is running and configured with the correct API URL.
-- Update any environment variables or API endpoints before building for production.
-
-## License
-
-This project is available under the terms of your choice.
