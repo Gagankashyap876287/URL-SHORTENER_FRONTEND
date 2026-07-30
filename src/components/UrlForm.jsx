@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export default function UrlForm({ onUrlCreated, errorMessage, clearError }) {
   const [originalUrl, setOriginalUrl] = useState('');
   const [customAlias, setCustomAlias] = useState('');
@@ -86,7 +88,7 @@ export default function UrlForm({ onUrlCreated, errorMessage, clearError }) {
               onChange={(e) => setCustomAlias(e.target.value)}
             />
             <div className="bg-slate-50 text-slate-500 border-l border-slate-200 text-sm flex items-center px-4 select-none whitespace-nowrap">
-              localhost:5000/
+              {apiBaseUrl.replace(/https?:\/\//, '').replace(/\/$/, '')}/
             </div>
           </div>
         </div>

@@ -16,19 +16,26 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 - npm 9 or newer (or pnpm/yarn if preferred)
 
 ## Getting Started
-1. Install dependencies:
+
+1. Open a terminal in the project folder:
+
+   ```bash
+   cd c:/Users/HP/url-frontend/url-shortener-frontend
+   ```
+
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the development server:
+3. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-3. Open the app in your browser:
+4. Open the app in your browser:
 
    ```text
    http://localhost:5173
@@ -48,10 +55,22 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 - `src/services/` - API request helpers
 - `public/` - static assets
 
-## Screenshots
+## Add Screenshots
 
-<img width="1809" height="858" alt="image" src="https://github.com/user-attachments/assets/ba39c7b9-9526-4b4e-a691-1316e509c043" />
+You can add screenshots below to show the app UI. Use Markdown image syntax and place screenshot files inside the `public/` folder or another assets location.
 
-<img width="1819" height="819" alt="image" src="https://github.com/user-attachments/assets/eb893309-9b4b-4355-8736-e25b387dffb8" />
+Example:
 
+```markdown
+![Homepage screenshot](public/screenshots/homepage.png)
+![Analytics panel](public/screenshots/analytics.png)
+```
 
+## Notes
+
+- If your app depends on a backend API, make sure the backend is running and configured with the correct API URL.
+- Update any environment variables or API endpoints before building for production.
+
+## License
+
+This project is available under the terms of your choice.

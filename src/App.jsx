@@ -8,8 +8,12 @@ import HowItWorks from './components/HowItWorks';
 import EditModal from './components/EditModal';
 import { api } from './services/api';
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export default function App() {
   const [urls, setUrls] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, limit: 5, totalPages: 1, totalItems: 0 });
+  const [currentPage, setCurrentPage] = useState(1);
   const [latestCreatedUrl, setLatestCreatedUrl] = useState(null);
   const [activeUrl, setActiveUrl] = useState(null);
   const [analyticsData, setAnalyticsData] = useState({ clicks: 0, analytics: [] });
@@ -19,14 +23,18 @@ export default function App() {
   const [editError, setEditError] = useState(null);
 
   useEffect(() => {
-    fetchUrls(true);
+    fetchUrls(true, 1, 5);
   }, []);
 
-  const fetchUrls = async (shouldSelectFirst = false) => {
+  const fetchUrls = async (shouldSelectFirst = false, page = currentPage, limit = 5) => {
     try {
-      const data = await api.getAllUrls();
-      const urlsArray = Array.isArray(data) ? data : data?.data ?? [];
+      const response = await api.getAllUrls(page, limit);
+      const urlsArray = Array.isArray(response?.data) ? response.data : response?.data ?? [];
+      const paginationData = response?.pagination ?? { page, limit, totalPages: 1, totalItems: urlsArray.length };
+
       setUrls(urlsArray);
+      setPagination(paginationData);
+      setCurrentPage(paginationData.page ?? page);
       
       if (shouldSelectFirst && urlsArray.length > 0) {
         handleSelectAnalytics(urlsArray[0]);
@@ -39,9 +47,9 @@ export default function App() {
   const handleUrlCreated = async (original, alias) => {
     try {
       const freshUrl = await api.createShortUrl(original, alias);
-      setLatestCreatedUrl(freshUrl.shortUrl || `http://localhost:5000/${freshUrl.alias || freshUrl.shortCode}`);
+      setLatestCreatedUrl(freshUrl.shortUrl || `${apiBaseUrl}/${freshUrl.alias || freshUrl.shortCode}`);
       setFormError(null);
-      fetchUrls();
+      fetchUrls(true, 1, 5);
     } catch (error) {
       console.error("Error creating shortened endpoint:", error);
       setFormError(error.message || 'Unable to create shortened URL');
@@ -81,7 +89,7 @@ export default function App() {
       const updated = await api.updateUrl(id, updatedOriginal, updatedAlias);
       setEditingItem(null);
       setEditError(null);
-      await fetchUrls();
+      await fetchUrls(false, currentPage, pagination.limit || 5);
       
       const activeId = activeUrl?.id || activeUrl?._id;
       if (activeUrl && activeId === id) {
@@ -99,7 +107,7 @@ export default function App() {
       const activeId = activeUrl?.id || activeUrl?._id;
       const shouldResetPanel = activeUrl && activeId === id;
       
-      await fetchUrls(shouldResetPanel);
+      await fetchUrls(shouldResetPanel, currentPage, pagination.limit || 5);
       if (shouldResetPanel) {
         setActiveUrl(null);
         setAnalyticsData({ clicks: 0, analytics: [] });
@@ -115,6 +123,14 @@ export default function App() {
 
   const cancelDelete = () => {
     setDeleteCandidate(null);
+  };
+
+  const handlePageChange = (nextPage) => {
+    if (nextPage < 1 || nextPage > (pagination.totalPages || 1)) {
+      return;
+    }
+
+    fetchUrls(false, nextPage, pagination.limit || 5);
   };
 
   const confirmDelete = async () => {
@@ -137,7 +153,10 @@ export default function App() {
           )}
 
           <UrlTable 
-            urls={urls} 
+            urls={urls}
+            pagination={pagination}
+            currentPage={currentPage}
+            onPageChange={handlePageChange}
             onSelectAnalytics={handleSelectAnalytics} 
             onEdit={(item) => { setEditingItem(item); setEditError(null); }}
             onDelete={requestDelete}
@@ -174,7 +193,7 @@ export default function App() {
             <div className="space-y-2">
               <h3 className="text-lg font-bold text-slate-800">Confirm deletion</h3>
               <p className="text-sm text-slate-500">
-                Are you sure you want to delete the shortened URL <span className="font-medium text-slate-800">{deleteCandidate.shortUrl || `http://localhost:5000/${deleteCandidate.alias || deleteCandidate.shortCode}`}</span>?
+                Are you sure you want to delete the shortened URL <span className="font-medium text-slate-800">{deleteCandidate.shortUrl || `${apiBaseUrl}/${deleteCandidate.alias || deleteCandidate.shortCode}`}</span>?
               </p>
             </div>
             <div className="flex justify-end gap-3">

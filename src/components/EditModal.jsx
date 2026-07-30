@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export default function EditModal({ item, onClose, onSave, errorMessage, clearError }) {
   const [originalUrl, setOriginalUrl] = useState('');
   const [alias, setAlias] = useState('');
@@ -72,6 +74,7 @@ export default function EditModal({ item, onClose, onSave, errorMessage, clearEr
             <input
               type="url"
               required
+              aria-label="Original URL"
               className="w-full text-sm border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
               value={originalUrl}
               onChange={(e) => { setOriginalUrl(e.target.value); setLocalError(''); clearError?.(); }}
@@ -83,12 +86,13 @@ export default function EditModal({ item, onClose, onSave, errorMessage, clearEr
             <div className="flex border border-slate-200 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-purple-500/20 focus-within:border-purple-500">
               <input
                 type="text"
+                aria-label="Custom Alias"
                 className="w-full text-sm p-2.5 focus:outline-none"
                 value={alias}
                 onChange={(e) => { setAlias(e.target.value); setLocalError(''); clearError?.(); }}
               />
               <span className="bg-slate-50 border-l border-slate-200 text-xs text-slate-400 px-3 flex items-center select-none">
-                localhost:5000/
+                {apiBaseUrl.replace(/https?:\/\//, '').replace(/\/$/, '')}/
               </span>
             </div>
           </div>
