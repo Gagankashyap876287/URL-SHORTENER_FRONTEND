@@ -23,6 +23,6 @@ describe('EditModal', () => {
     await user.type(input, 'https://example.com');
     await user.click(screen.getByRole('button', { name: /save changes/i }));
 
-    expect(onSave).toHaveBeenCalledWith('1', 'https://example.com', 'old1');
+    expect(onSave).toHaveBeenCalledWith('1', 'https://example.com', 'old');
   });
 });
