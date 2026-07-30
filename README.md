@@ -20,7 +20,7 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 1. Open a terminal in the project folder:
 
    ```bash
-   cd c:/Users/HP/url-frontend/url-shortener-frontend
+   cd /url-frontend/url-shortener-frontend
    ```
 
 2. Install dependencies:
