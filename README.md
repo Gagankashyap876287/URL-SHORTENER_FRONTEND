@@ -73,6 +73,7 @@ The workflow lives in `.github/workflows/ci.yml`.
 
 ## Screenshots
 <img width="1760" height="847" alt="image" src="https://github.com/user-attachments/assets/9fb5f01a-fb15-4d86-b612-8d7edde6fb96" />
+
 <img width="1712" height="665" alt="image" src="https://github.com/user-attachments/assets/3c4afed3-2567-4677-8026-fb2f822de1af" />
 
 
