@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
-import EditModal from './EditModal';
+import EditModal from '../src/components/EditModal';
 
 describe('EditModal', () => {
   it('calls onSave with normalized data', async () => {

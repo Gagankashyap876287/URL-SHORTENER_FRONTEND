@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from '../services/api';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
 const SEARCH_DEBOUNCE_MS = 500;
 
 export default function UrlTable({ urls, pagination, currentPage, onPageChange, onSelectAnalytics, onEdit, onDelete, activeAnalyticsId }) {
