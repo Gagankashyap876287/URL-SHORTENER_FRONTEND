@@ -46,6 +46,22 @@ A React + Vite frontend for a URL shortener application. Enter a long URL, gener
 - `npm run dev` - Start the development server with hot module replacement.
 - `npm run build` - Build the production-ready app into the `dist` folder.
 - `npm run preview` - Preview the production build locally.
+- `npm test` - Run the unit test suite with Vitest.
+
+## Testing
+
+This project uses Vitest with React Testing Library for unit tests.
+
+### Run tests locally
+
+```bash
+npm test
+```
+
+### CI workflow
+
+GitHub Actions is configured to run the unit test suite automatically on pushes and pull requests.
+The workflow lives in `.github/workflows/ci.yml`.
 
 ## Project Structure
 

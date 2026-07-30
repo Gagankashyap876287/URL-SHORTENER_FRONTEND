@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import AnalyticsPanel from './AnalyticsPanel';
+import AnalyticsPanel from '../src/components/AnalyticsPanel';
 
 describe('AnalyticsPanel', () => {
   it('shows empty-state text when no URL is selected', () => {

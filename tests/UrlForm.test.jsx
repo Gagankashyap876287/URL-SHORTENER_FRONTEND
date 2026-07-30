@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
-import UrlForm from './UrlForm';
+import UrlForm from '../src/components/UrlForm';
 
 describe('UrlForm', () => {
   it('submits a normalized URL and alias', async () => {
