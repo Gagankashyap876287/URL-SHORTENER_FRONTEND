@@ -8,7 +8,7 @@ import HowItWorks from './components/HowItWorks';
 import EditModal from './components/EditModal';
 import { api } from './services/api';
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
 export default function App() {
   const [urls, setUrls] = useState([]);
